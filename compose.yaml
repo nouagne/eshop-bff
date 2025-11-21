@@ -1,0 +1,21 @@
+﻿services:
+  bff.desktop:
+    image: bff.desktop
+    build:
+      context: .
+      dockerfile: src/BFF.Desktop/Dockerfile
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      # 👇 Ici on ne met PLUS localhost:5001
+      CatalogServiceUrl: http://host.docker.internal:5001
+      OrdersServiceUrl: http://host.docker.internal:5002
+    ports:
+      - "5010:8080"
+    networks: [eshop-net]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # utile surtout sous Linux
+
+networks:
+  eshop-net:
+    external: true

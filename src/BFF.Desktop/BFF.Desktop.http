@@ -1,0 +1,6 @@
+@BFF.Desktop_HostAddress = http://localhost:5058
+
+GET {{BFF.Desktop_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
